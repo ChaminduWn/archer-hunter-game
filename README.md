@@ -80,6 +80,24 @@ archer-hunter-app/
 └── package.json             # Build dependencies and scripts
 ```
 
+## Screenshots
+
+### Main menu
+
+![Archer Hunter main menu](assets/screenshots/menu.png)
+
+### Land gameplay
+
+![Archer Hunter land gameplay](assets/screenshots/land-gameplay.png)
+
+### Sea gameplay
+
+![Archer Hunter sea gameplay](assets/screenshots/sea-gameplay.png)
+
+### Victory screen
+
+![Archer Hunter victory screen](assets/screenshots/victory-screen.png)
+
 ## Android APK, no Android Studio (easiest)
 1. Make a free GitHub account and create a new repository.
 2. Upload everything in this folder (keep the .github folder).
