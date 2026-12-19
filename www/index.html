@@ -65,8 +65,8 @@
 
     #wrap {
       position: relative;
-      width: 100%;
-      max-width: 900px
+      width: min(100%, 900px, calc((100vh - 16px)*1.7778));
+      width: min(100%, 900px, calc((100dvh - 16px)*1.7778))
     }
 
     canvas {
@@ -81,6 +81,7 @@
     }
 
     #ov {
+      z-index: 2;
       overflow: auto;
       position: absolute;
       inset: 0;
@@ -163,11 +164,53 @@
     }
 
     #bar {
+      position: absolute;
+      z-index: 1;
+      left: 6px;
+      right: 60px;
+      bottom: 6px;
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 5px;
+      flex-wrap: nowrap;
       justify-content: center;
-      padding-top: 6px
+      overflow-x: auto;
+      pointer-events: none
+    }
+
+    #bar button {
+      pointer-events: auto;
+      flex: 0 0 auto;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 2px 6px;
+      font-size: 11px;
+      background: rgba(30, 22, 14, .78);
+      color: #f1e6d0;
+      border-color: rgba(255, 255, 255, .25);
+      border-radius: 12px
+    }
+
+    #bar button span:nth-child(2) {
+      display: none
+    }
+
+    #bar button .ic {
+      font-size: 18px
+    }
+
+    #bar button b {
+      font-size: 13px
+    }
+
+    #bar button.sel {
+      background: linear-gradient(160deg, #ff9a5a, #b5452b);
+      color: #fff;
+      border-color: #ffd9a0;
+      transform: translateY(-3px)
+    }
+
+    #bar button.mini {
+      font-size: 18px
     }
 
     #go {
@@ -330,7 +373,7 @@
     LV.forEach(l => { l.m = MM[l.w]; l.base = BS[l.w]; l.bn = BN[l.w] });
     const M = t => S.lv.m[t] || 1;
     function mkQ(l) { const q = []; for (let i = 0; i < l.n; i++)q.push(l.mix[Math.floor(Math.random() * l.mix.length)]); if (l.boss) q.push(l.boss); return q }
-    const bar = document.getElementById('bar'), ov = document.getElementById('ov');
+    const bar = document.getElementById('bar'), ov = document.getElementById('ov'); document.getElementById('wrap').appendChild(bar);
     const btn = {}; let mute = false, AC;
     function snd(f, d, ty, v, sl) { if (mute) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain(); o.type = ty || 'square'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(Math.max(30, f * (sl || .5)), t + d); g.gain.setValueAtTime(v || .06, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(AC.destination); o.start(); o.stop(t + d) } catch (e) { } }
     const vib = n => { try { !mute && prog.set.vib !== false && navigator.vibrate && navigator.vibrate(n) } catch (e) { } };
